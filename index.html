@@ -3,23 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hydro Quest: Barn & Market</title>
+    <title>Hydro Quest: Farm & Market</title>
     <script src="https://tailwindcss.com"></script>
     <style>
         .progress-fill { transition: width 0.5s ease-in-out; }
         .bounce { animation: bounce 0.5s cubic-bezier(0.36, 0, 0.66, -0.56) 1; }
         @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        .plot { transition: all 0.2s; position: relative; }
+        
+        /* Custom Plot Sizing: ~3 indentations high, ~8 chars wide */
+        .plot-square {
+            width: 84px;
+            height: 72px;
+            transition: all 0.2s;
+        }
         .plot-empty:hover { background-color: #334155; cursor: pointer; }
-        .plot-ready { cursor: pointer; animation: pulse 2s infinite; }
+        .plot-ready { cursor: pointer; animation: pulse 2s infinite; border-width: 2px; }
         @keyframes pulse { 0%, 100% { border-color: #22d3ee; } 50% { border-color: #eab308; } }
+        
+        .dropdown-menu {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            z-index: 50;
+        }
     </style>
 </head>
-<body class="bg-slate-900 text-white font-sans min-h-screen flex items-center justify-center p-4">
+<body class="bg-slate-900 text-white font-sans min-h-screen flex items-center justify-center p-4" onclick="closeMenu()">
 
-    <div class="max-w-md w-full bg-slate-800 rounded-3xl p-6 shadow-2xl border border-slate-700">
+    <div class="max-w-md w-full bg-slate-800 rounded-3xl p-6 shadow-2xl border border-slate-700" onclick="event.stopPropagation()">
         
-        <!-- Header: Stats & Currency -->
+        <!-- Header -->
         <div class="flex justify-between items-start mb-6">
             <div>
                 <h1 class="text-2xl font-black tracking-tight text-cyan-400">HYDRO QUEST</h1>
@@ -28,89 +39,72 @@
                 </div>
             </div>
             <div class="text-right">
-                <div class="text-[10px] font-bold text-amber-500 uppercase tracking-widest">Gold Coins</div>
-                <div class="text-2xl font-black text-amber-400">🪙 <span id="gold-balance">0</span></div>
+                <div class="text-[10px] font-bold text-amber-500 uppercase tracking-widest">Gold</div>
+                <div class="text-xl font-black text-amber-400">🪙 <span id="gold-balance">0</span></div>
             </div>
         </div>
 
-        <!-- Experience Bar -->
-        <div class="mb-6">
-            <div class="flex justify-between text-[10px] font-bold mb-1 text-slate-500 uppercase">
-                <span>XP Progress</span>
-                <span><span id="current-xp">0</span> / <span id="next-level-xp">200</span></span>
-            </div>
-            <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+        <!-- Experience -->
+        <div class="mb-6 text-center">
+            <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden mb-1">
                 <div id="xp-bar" class="progress-fill bg-gradient-to-r from-cyan-500 to-blue-400 h-full w-0"></div>
             </div>
+            <div class="text-[9px] font-bold text-slate-500 uppercase"><span id="current-xp">0</span> / <span id="next-level-xp">200</span> XP</div>
         </div>
 
-        <!-- Water Reserve & Drink -->
-        <div class="bg-blue-900/20 border border-blue-500/20 rounded-2xl p-4 mb-6 flex items-center justify-between">
-            <div>
-                <div class="text-[10px] font-bold uppercase text-blue-400">Reservoir</div>
-                <div class="text-xl font-black text-white"><span id="water-reserve">0</span><span class="text-xs font-normal text-blue-400 ml-1">oz</span></div>
+        <!-- Water & Drink -->
+        <div class="bg-blue-900/20 border border-blue-500/20 rounded-2xl p-3 mb-6 flex items-center justify-between">
+            <div class="pl-2">
+                <div class="text-[9px] font-bold uppercase text-blue-400">Water</div>
+                <div class="text-lg font-black text-white"><span id="water-reserve">0</span><span class="text-xs font-normal text-blue-400 ml-1">oz</span></div>
             </div>
             <div class="flex gap-2">
-                <button onclick="drink(16, 100)" class="bg-slate-700 hover:bg-slate-600 p-2 px-4 rounded-xl text-xs font-bold transition-all active:scale-90">16oz</button>
-                <button onclick="drink(32, 200)" class="bg-cyan-600 hover:bg-cyan-500 p-2 px-4 rounded-xl text-xs font-bold transition-all active:scale-90">32oz</button>
+                <button onclick="drink(16, 100)" class="bg-slate-700 hover:bg-slate-600 p-2 px-3 rounded-lg text-[10px] font-black transition-all active:scale-90">+16oz</button>
+                <button onclick="drink(32, 200)" class="bg-cyan-600 hover:bg-cyan-500 p-2 px-3 rounded-lg text-[10px] font-black transition-all active:scale-90">+32oz</button>
             </div>
         </div>
 
         <!-- 3x3 Farming Grid -->
-        <div class="mb-6">
-            <h2 class="text-xs font-black text-slate-500 uppercase tracking-widest mb-3">Hydro-Plot</h2>
-            <div id="farm-grid" class="grid grid-cols-3 gap-3"></div>
+        <div class="mb-8 flex justify-center">
+            <div id="farm-grid" class="grid grid-cols-3 gap-2 relative">
+                <!-- Plots generated by JS -->
+            </div>
         </div>
 
-        <!-- The Barn & Market -->
+        <!-- The Barn -->
         <div class="bg-slate-900/50 rounded-2xl border border-slate-700 p-4">
-            <h2 class="text-xs font-black text-slate-500 uppercase tracking-widest mb-3 text-center">The Barn</h2>
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Barn Storage</h2>
+                <span class="text-[9px] text-slate-600 uppercase">Tap to Sell</span>
+            </div>
             <div class="grid grid-cols-3 gap-2">
-                <div onclick="sell('corn')" class="bg-slate-800 p-2 rounded-xl text-center cursor-pointer hover:border-amber-500 border border-transparent transition-all">
-                    <div class="text-xl">🌽</div>
-                    <div class="text-[10px] font-bold"><span id="barn-corn">0</span></div>
-                    <div class="text-[8px] text-amber-500">Sell: 1🪙</div>
+                <div onclick="sell('corn')" class="bg-slate-800 p-2 rounded-xl text-center cursor-pointer border border-transparent hover:border-amber-500/50">
+                    <div class="text-lg">🌽</div>
+                    <div class="text-[10px] font-black">x<span id="barn-corn">0</span></div>
                 </div>
-                <div onclick="sell('carrot')" class="bg-slate-800 p-2 rounded-xl text-center cursor-pointer hover:border-amber-500 border border-transparent transition-all">
-                    <div class="text-xl">🥕</div>
-                    <div class="text-[10px] font-bold"><span id="barn-carrot">0</span></div>
-                    <div class="text-[8px] text-amber-500">Sell: 2.5🪙</div>
+                <div onclick="sell('carrot')" class="bg-slate-800 p-2 rounded-xl text-center cursor-pointer border border-transparent hover:border-amber-500/50">
+                    <div class="text-lg">🥕</div>
+                    <div class="text-[10px] font-black">x<span id="barn-carrot">0</span></div>
                 </div>
-                <div onclick="sell('tomato')" class="bg-slate-800 p-2 rounded-xl text-center cursor-pointer hover:border-amber-500 border border-transparent transition-all">
-                    <div class="text-xl">🍅</div>
-                    <div class="text-[10px] font-bold"><span id="barn-tomato">0</span></div>
-                    <div class="text-[8px] text-amber-500">Sell: 6🪙</div>
+                <div onclick="sell('tomato')" class="bg-slate-800 p-2 rounded-xl text-center cursor-pointer border border-transparent hover:border-amber-500/50">
+                    <div class="text-lg">🍅</div>
+                    <div class="text-[10px] font-black">x<span id="barn-tomato">0</span></div>
                 </div>
             </div>
         </div>
 
-        <!-- Seed Menu Modal -->
-        <div id="seed-menu" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-6 z-50">
-            <div class="bg-slate-800 border border-slate-700 p-6 rounded-3xl w-full max-w-xs shadow-2xl">
-                <h3 class="font-black text-center mb-4 text-cyan-400 uppercase">Select Crop (32oz)</h3>
-                <div class="space-y-3">
-                    <button onclick="plantSeed('corn')" class="w-full bg-slate-700 p-4 rounded-2xl flex justify-between items-center hover:bg-slate-600 transition-colors">
-                        <span class="text-xl">🌽 Corn</span>
-                        <div class="text-right"><div class="text-[10px] text-cyan-400 font-bold">12H GROW</div><div class="text-[10px] text-slate-400">1,000 XP</div></div>
-                    </button>
-                    <button onclick="plantSeed('carrot')" class="w-full bg-slate-700 p-4 rounded-2xl flex justify-between items-center hover:bg-slate-600 transition-colors">
-                        <span class="text-xl">🥕 Carrot</span>
-                        <div class="text-right"><div class="text-[10px] text-cyan-400 font-bold">24H GROW</div><div class="text-[10px] text-slate-400">2,500 XP</div></div>
-                    </button>
-                    <button onclick="plantSeed('tomato')" class="w-full bg-slate-700 p-4 rounded-2xl flex justify-between items-center hover:bg-slate-600 transition-colors">
-                        <span class="text-xl">🍅 Tomato</span>
-                        <div class="text-right"><div class="text-[10px] text-cyan-400 font-bold">48H GROW</div><div class="text-[10px] text-slate-400">6,000 XP</div></div>
-                    </button>
-                    <button onclick="closeMenu()" class="w-full mt-4 text-slate-500 text-[10px] uppercase font-black tracking-widest">Cancel</button>
-                </div>
-            </div>
-        </div>
+        <button onclick="resetGame()" class="w-full mt-10 text-slate-600 hover:text-red-400 text-[10px] uppercase font-bold">Clear Data</button>
+    </div>
 
-        <button onclick="resetGame()" class="w-full mt-10 text-slate-600 hover:text-red-400 text-[10px] uppercase font-bold transition-colors">Reset Everything</button>
+    <!-- Reusable Dropdown Template -->
+    <div id="dropdown" class="hidden absolute dropdown-menu bg-slate-700 border border-slate-500 rounded-xl overflow-hidden w-32 shadow-2xl">
+        <button onclick="plantSeed('corn')" class="w-full text-left px-3 py-2 text-[10px] font-bold hover:bg-cyan-600 border-b border-slate-600 flex justify-between"><span>🌽 Corn</span> <span>12h</span></button>
+        <button onclick="plantSeed('carrot')" class="w-full text-left px-3 py-2 text-[10px] font-bold hover:bg-cyan-600 border-b border-slate-600 flex justify-between"><span>🥕 Carrot</span> <span>24h</span></button>
+        <button onclick="plantSeed('tomato')" class="w-full text-left px-3 py-2 text-[10px] font-bold hover:bg-cyan-600 flex justify-between"><span>🍅 Tomato</span> <span>48h</span></button>
     </div>
 
     <script>
-        let stats = JSON.parse(localStorage.getItem('hydroQuestBarn')) || { 
+        let stats = JSON.parse(localStorage.getItem('hydroQuestGrid')) || { 
             oz: 0, xp: 0, level: 1, water: 0, gold: 0,
             plots: Array(9).fill(null),
             barn: { corn: 0, carrot: 0, tomato: 0 }
@@ -122,7 +116,7 @@
             tomato: { icon: '🍅', time: 48 * 60 * 60 * 1000, xp: 6000, price: 6 }
         };
 
-        let selectedPlotIndex = null;
+        let activePlotIndex = null;
 
         function updateUI() {
             const nextLevelXP = stats.level * 200;
@@ -131,14 +125,14 @@
             document.getElementById('next-level-xp').innerText = nextLevelXP;
             document.getElementById('xp-bar').style.width = `${(stats.xp / nextLevelXP) * 100}%`;
             document.getElementById('water-reserve').innerText = stats.water;
-            document.getElementById('gold-balance').innerText = stats.gold.toLocaleString();
+            document.getElementById('gold-balance').innerText = stats.gold;
             
             document.getElementById('barn-corn').innerText = stats.barn.corn;
             document.getElementById('barn-carrot').innerText = stats.barn.carrot;
             document.getElementById('barn-tomato').innerText = stats.barn.tomato;
             
             renderFarm();
-            localStorage.setItem('hydroQuestBarn', JSON.stringify(stats));
+            localStorage.setItem('hydroQuestGrid', JSON.stringify(stats));
         }
 
         function renderFarm() {
@@ -148,42 +142,55 @@
 
             stats.plots.forEach((plot, i) => {
                 const div = document.createElement('div');
-                div.className = `aspect-square bg-slate-700/20 border border-slate-700 rounded-2xl flex flex-col items-center justify-center plot`;
+                div.className = `plot-square bg-slate-700/30 border border-slate-600 rounded-lg flex flex-col items-center justify-center relative`;
                 
                 if (!plot) {
-                    div.innerHTML = `<span class="text-slate-600 text-xl">+</span>`;
                     div.className += ' plot-empty';
-                    div.onclick = () => openMenu(i);
+                    div.innerHTML = `<span class="text-slate-700 text-xs font-black uppercase">Empty</span>`;
+                    div.onclick = (e) => toggleMenu(e, i);
                 } else {
                     const timeLeft = plot.readyAt - now;
                     if (timeLeft <= 0) {
-                        div.innerHTML = `<span class="text-3xl">${CROPS[plot.type].icon}</span><span class="text-[8px] font-bold text-amber-400 mt-1">HARVEST</span>`;
-                        div.className += ' plot-ready border-2';
+                        div.className += ' plot-ready bg-slate-700/60';
+                        div.innerHTML = `<span class="text-2xl">${CROPS[plot.type].icon}</span><span class="text-[7px] font-black text-cyan-400">READY</span>`;
                         div.onclick = () => harvest(i);
                     } else {
-                        div.innerHTML = `<span class="text-xl opacity-30">🌱</span><span class="text-[8px] font-mono mt-1 text-slate-500">${formatTime(timeLeft)}</span>`;
+                        div.innerHTML = `<span class="text-lg opacity-20">🌱</span><span class="text-[8px] font-mono text-slate-500 mt-1">${formatTime(timeLeft)}</span>`;
                     }
                 }
                 grid.appendChild(div);
             });
         }
 
-        function openMenu(index) {
-            selectedPlotIndex = index;
-            document.getElementById('seed-menu').classList.remove('hidden');
+        function toggleMenu(event, index) {
+            event.stopPropagation();
+            const menu = document.getElementById('dropdown');
+            
+            if (activePlotIndex === index && !menu.classList.contains('hidden')) {
+                closeMenu();
+                return;
+            }
+
+            activePlotIndex = index;
+            const rect = event.currentTarget.getBoundingClientRect();
+            
+            menu.style.top = `${event.currentTarget.offsetTop + 40}px`;
+            menu.style.left = `${event.currentTarget.offsetLeft}px`;
+            menu.classList.remove('hidden');
         }
 
         function closeMenu() {
-            document.getElementById('seed-menu').classList.add('hidden');
+            document.getElementById('dropdown').classList.add('hidden');
+            activePlotIndex = null;
         }
 
         function plantSeed(type) {
             if (stats.water >= 32) {
                 stats.water -= 32;
-                stats.plots[selectedPlotIndex] = { type, readyAt: Date.now() + CROPS[type].time };
-                closeMenu();
+                stats.plots[activePlotIndex] = { type, readyAt: Date.now() + CROPS[type].time };
                 updateUI();
             } else { alert("Need 32oz water!"); }
+            closeMenu();
         }
 
         function harvest(index) {
@@ -230,7 +237,7 @@
         }
 
         function resetGame() {
-            if(confirm("Reset all progress?")) {
+            if(confirm("Reset progress?")) {
                 stats = { oz: 0, xp: 0, level: 1, water: 0, gold: 0, plots: Array(9).fill(null), barn: { corn: 0, carrot: 0, tomato: 0 } };
                 updateUI();
             }
