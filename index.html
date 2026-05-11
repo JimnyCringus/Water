@@ -1,241 +1,110 @@
-MIME-Version: 1.0
-Date: Mon, 11 May 2026 13:46:25 -0700
-Message-ID: <CALmUbBH7fAf_c7MHDZh4r9Pd_quUWSKzQPrBoSa+MUywW3MZJw@mail.gmail.com>
-Subject: 
-From: Will Luck <willluckensmeyer@gmail.com>
-To: Will Luck <willluckensmeyer@gmail.com>
-Content-Type: multipart/alternative; boundary="0000000000001520e3065190d731"
-
---0000000000001520e3065190d731
-Content-Type: text/plain; charset="UTF-8"
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hydro Quest 32</title>
-<script src="https://tailwindcss.com"></script>
-<style>
-.progress-fill { transition: width 0.5s ease-in-out; }
-.bounce { animation: bounce 0.5s cubic-bezier(0.36, 0, 0.66, -0.56) 1; }
-@keyframes bounce {
-0%, 100% { transform: translateY(0); }
-50% { transform: translateY(-10px); }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydro Quest 32</title>
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        .progress-fill { transition: width 0.5s ease-in-out; }
+        .bounce { animation: bounce 0.5s cubic-bezier(0.36, 0, 0.66, -0.56) 1; }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
 </head>
-<body class="bg-slate-900 text-white font-sans min-h-screen flex
-items-center justify-center p-4">
+<body class="bg-slate-900 text-white font-sans min-h-screen flex items-center justify-center p-4">
 
-<div class="max-w-md w-full bg-slate-800 rounded-3xl p-8 shadow-2xl border
-border-slate-700">
-<div class="text-center mb-8">
-<h1 class="text-3xl font-black tracking-tight text-cyan-400 mb-1">HYDRO
-QUEST</h1>
-<div id="level-badge" class="inline-block bg-cyan-500 text-slate-900 px-4
-py-1 rounded-full font-bold text-sm">
-LEVEL <span id="level">1</span>
-</div>
-</div>
+    <div class="max-w-md w-full bg-slate-800 rounded-3xl p-8 shadow-2xl border border-slate-700">
+        
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-black tracking-tight text-cyan-400 mb-1">HYDRO QUEST</h1>
+            <div id="level-badge" class="inline-block bg-cyan-500 text-slate-900 px-4 py-1 rounded-full font-bold text-sm">
+                LEVEL <span id="level">1</span>
+            </div>
+        </div>
 
-<div class="mb-8">
-<div class="flex justify-between text-xs font-bold mb-2 text-slate-400
-uppercase tracking-widest">
-<span>Experience</span>
-<span><span id="current-xp">0</span> / <span id="next-level-xp">200</span>
-XP</span>
-</div>
-<div class="w-full bg-slate-700 h-4 rounded-full overflow-hidden">
-<div id="xp-bar" class="progress-fill bg-gradient-to-r from-cyan-500
-to-blue-400 h-full w-0"></div>
-</div>
-</div>
+        <div class="mb-8">
+            <div class="flex justify-between text-xs font-bold mb-2 text-slate-400 uppercase tracking-widest">
+                <span>Experience</span>
+                <span><span id="current-xp">0</span> / <span id="next-level-xp">200</span> XP</span>
+            </div>
+            <div class="w-full bg-slate-700 h-4 rounded-full overflow-hidden">
+                <div id="xp-bar" class="progress-fill bg-gradient-to-r from-cyan-500 to-blue-400 h-full w-0"></div>
+            </div>
+        </div>
 
-<div class="grid grid-cols-2 gap-4 mb-8">
-<div class="bg-slate-700/50 p-4 rounded-2xl text-center border
-border-slate-600">
-<div class="text-2xl font-bold text-cyan-300" id="total-oz">0</div>
-<div class="text-xs text-slate-400 uppercase">Total Ounces</div>
-</div>
-<div class="bg-slate-700/50 p-4 rounded-2xl text-center border
-border-slate-600">
-<div class="text-2xl font-bold text-cyan-300" id="total-bottles">0</div>
-<div class="text-xs text-slate-400 uppercase">32oz Bottles</div>
-</div>
-</div>
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="bg-slate-700/50 p-4 rounded-2xl text-center border border-slate-600">
+                <div class="text-2xl font-bold text-cyan-300" id="total-oz">0</div>
+                <div class="text-xs text-slate-400 uppercase">Total Ounces</div>
+            </div>
+            <div class="bg-slate-700/50 p-4 rounded-2xl text-center border border-slate-600">
+                <div class="text-2xl font-bold text-cyan-300" id="total-bottles">0</div>
+                <div class="text-xs text-slate-400 uppercase">32oz Bottles</div>
+            </div>
+        </div>
 
-<div class="space-y-4">
-<!-- Updated to 16oz Half Bottle -->
-<button onclick="drink(16, 100)" class="w-full bg-slate-700
-hover:bg-slate-600 active:scale-95 transition-all p-4 rounded-2xl flex
-justify-between items-center group">
-<span class="font-bold tracking-wide">Small Bottle (16oz)</span>
-<span class="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-lg text-sm
-font-bold">+100 XP</span>
-</button>
+        <div class="space-y-4">
+            <button onclick="drink(16, 100)" class="w-full bg-slate-700 hover:bg-slate-600 active:scale-95 transition-all p-4 rounded-2xl flex justify-between items-center group">
+                <span class="font-bold tracking-wide">Small Bottle (16oz)</span>
+                <span class="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-lg text-sm font-bold">+100 XP</span>
+            </button>
 
-<!-- Updated to 32oz Full Bottle -->
-<button onclick="drink(32, 200)" class="w-full bg-cyan-600
-hover:bg-cyan-500 active:scale-95 transition-all p-4 rounded-2xl flex
-justify-between items-center shadow-lg shadow-cyan-500/20">
-<span class="font-bold tracking-wide">Large Bottle (32oz)</span>
-<span class="bg-white/20 text-white px-3 py-1 rounded-lg text-sm
-font-bold">+200 XP</span>
-</button>
-</div>
+            <button onclick="drink(32, 200)" class="w-full bg-cyan-600 hover:bg-cyan-500 active:scale-95 transition-all p-4 rounded-2xl flex justify-between items-center shadow-lg shadow-cyan-500/20">
+                <span class="font-bold tracking-wide">Large Bottle (32oz)</span>
+                <span class="bg-white/20 text-white px-3 py-1 rounded-lg text-sm font-bold">+200 XP</span>
+            </button>
+        </div>
 
-<button onclick="resetGame()" class="w-full mt-8 text-slate-500
-hover:text-red-400 text-xs font-medium transition-colors">
-Reset Progress
-</button>
-</div>
+        <button onclick="resetGame()" class="w-full mt-8 text-slate-500 hover:text-red-400 text-xs font-medium transition-colors">
+            Reset Progress
+        </button>
+    </div>
 
-<script>
-let stats = JSON.parse(localStorage.getItem('hydroQuestStats32')) || {
-oz: 0,
-xp: 0,
-level: 1
-};
+    <script>
+        let stats = JSON.parse(localStorage.getItem('hydroQuestStats32')) || { oz: 0, xp: 0, level: 1 };
 
-function updateUI() {
-// Leveling up requires level * 200 XP
-const nextLevelXP = stats.level * 200;
-const progress = (stats.xp / nextLevelXP) * 100;
+        function updateUI() {
+            const nextLevelXP = stats.level * 200;
+            const progress = (stats.xp / nextLevelXP) * 100;
+            
+            document.getElementById('level').innerText = stats.level;
+            document.getElementById('current-xp').innerText = stats.xp;
+            document.getElementById('next-level-xp').innerText = nextLevelXP;
+            document.getElementById('total-oz').innerText = stats.oz;
+            document.getElementById('total-bottles').innerText = (stats.oz / 32).toFixed(1);
+            document.getElementById('xp-bar').style.width = `${progress}%`;
+            
+            localStorage.setItem('hydroQuestStats32', JSON.stringify(stats));
+        }
 
-document.getElementById('level').innerText = stats.level;
-document.getElementById('current-xp').innerText = stats.xp;
-document.getElementById('next-level-xp').innerText = nextLevelXP;
-document.getElementById('total-oz').innerText = stats.oz;
-document.getElementById('total-bottles').innerText = (stats.oz /
-32).toFixed(1);
-document.getElementById('xp-bar').style.width = `${progress}%`;
+        function drink(ozAmount, xpAmount) {
+            stats.oz += ozAmount;
+            stats.xp += xpAmount;
+            while (stats.xp >= stats.level * 200) {
+                stats.xp -= stats.level * 200;
+                stats.level++;
+                triggerLevelEffect();
+            }
+            updateUI();
+        }
 
-localStorage.setItem('hydroQuestStats32', JSON.stringify(stats));
-}
+        function triggerLevelEffect() {
+            const badge = document.getElementById('level-badge');
+            badge.classList.add('bounce');
+            setTimeout(() => badge.classList.remove('bounce'), 500);
+        }
 
-function drink(ozAmount, xpAmount) {
-stats.oz += ozAmount;
-stats.xp += xpAmount;
+        function resetGame() {
+            if(confirm("Reset all progress?")) {
+                stats = { oz: 0, xp: 0, level: 1 };
+                updateUI();
+            }
+        }
 
-while (stats.xp >= stats.level * 200) {
-stats.xp -= stats.level * 200;
-stats.level++;
-triggerLevelEffect();
-}
-
-updateUI();
-}
-
-function triggerLevelEffect() {
-const badge = document.getElementById('level-badge');
-badge.classList.add('bounce');
-setTimeout(() => badge.classList.remove('bounce'), 500);
-}
-
-function resetGame() {
-if(confirm("Reset all progress?")) {
-stats = { oz: 0, xp: 0, level: 1 };
-updateUI();
-}
-}
-
-updateUI();
-</script>
+        updateUI();
+    </script>
 </body>
 </html>
-
---0000000000001520e3065190d731
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div>&lt;!DOCTYPE html&gt;<br>&lt;html lang=3D&quot;en&quot;&gt;<br>&lt;hea=
-d&gt;<br>    &lt;meta charset=3D&quot;UTF-8&quot;&gt;<br>    &lt;meta name=
-=3D&quot;viewport&quot; content=3D&quot;width=3Ddevice-width, initial-scale=
-=3D1.0&quot;&gt;<br>    &lt;title&gt;Hydro Quest 32&lt;/title&gt;<br>    &l=
-t;script src=3D&quot;<a href=3D"https://tailwindcss.com">https://tailwindcs=
-s.com</a>&quot;&gt;&lt;/script&gt;<br>    &lt;style&gt;<br>        .progres=
-s-fill { transition: width 0.5s ease-in-out; }<br>        .bounce { animati=
-on: bounce 0.5s cubic-bezier(0.36, 0, 0.66, -0.56) 1; }<br>        @keyfram=
-es bounce {<br>            0%, 100% { transform: translateY(0); }<br>      =
-      50% { transform: translateY(-10px); }<br>        }<br>    &lt;/style&=
-gt;<br>&lt;/head&gt;<br>&lt;body class=3D&quot;bg-slate-900 text-white font=
--sans min-h-screen flex items-center justify-center p-4&quot;&gt;<br><br>  =
-  &lt;div class=3D&quot;max-w-md w-full bg-slate-800 rounded-3xl p-8 shadow=
--2xl border border-slate-700&quot;&gt;<br>        &lt;div class=3D&quot;tex=
-t-center mb-8&quot;&gt;<br>            &lt;h1 class=3D&quot;text-3xl font-b=
-lack tracking-tight text-cyan-400 mb-1&quot;&gt;HYDRO QUEST&lt;/h1&gt;<br> =
-           &lt;div id=3D&quot;level-badge&quot; class=3D&quot;inline-block =
-bg-cyan-500 text-slate-900 px-4 py-1 rounded-full font-bold text-sm&quot;&g=
-t;<br>                LEVEL &lt;span id=3D&quot;level&quot;&gt;1&lt;/span&g=
-t;<br>            &lt;/div&gt;<br>        &lt;/div&gt;<br><br>        &lt;d=
-iv class=3D&quot;mb-8&quot;&gt;<br>            &lt;div class=3D&quot;flex j=
-ustify-between text-xs font-bold mb-2 text-slate-400 uppercase tracking-wid=
-est&quot;&gt;<br>                &lt;span&gt;Experience&lt;/span&gt;<br>   =
-             &lt;span&gt;&lt;span id=3D&quot;current-xp&quot;&gt;0&lt;/span=
-&gt; / &lt;span id=3D&quot;next-level-xp&quot;&gt;200&lt;/span&gt; XP&lt;/s=
-pan&gt;<br>            &lt;/div&gt;<br>            &lt;div class=3D&quot;w-=
-full bg-slate-700 h-4 rounded-full overflow-hidden&quot;&gt;<br>           =
-     &lt;div id=3D&quot;xp-bar&quot; class=3D&quot;progress-fill bg-gradien=
-t-to-r from-cyan-500 to-blue-400 h-full w-0&quot;&gt;&lt;/div&gt;<br>      =
-      &lt;/div&gt;<br>        &lt;/div&gt;<br><br>        &lt;div class=3D&=
-quot;grid grid-cols-2 gap-4 mb-8&quot;&gt;<br>            &lt;div class=3D&=
-quot;bg-slate-700/50 p-4 rounded-2xl text-center border border-slate-600&qu=
-ot;&gt;<br>                &lt;div class=3D&quot;text-2xl font-bold text-cy=
-an-300&quot; id=3D&quot;total-oz&quot;&gt;0&lt;/div&gt;<br>                =
-&lt;div class=3D&quot;text-xs text-slate-400 uppercase&quot;&gt;Total Ounce=
-s&lt;/div&gt;<br>            &lt;/div&gt;<br>            &lt;div class=3D&q=
-uot;bg-slate-700/50 p-4 rounded-2xl text-center border border-slate-600&quo=
-t;&gt;<br>                &lt;div class=3D&quot;text-2xl font-bold text-cya=
-n-300&quot; id=3D&quot;total-bottles&quot;&gt;0&lt;/div&gt;<br>            =
-    &lt;div class=3D&quot;text-xs text-slate-400 uppercase&quot;&gt;32oz Bo=
-ttles&lt;/div&gt;<br>            &lt;/div&gt;<br>        &lt;/div&gt;<br><b=
-r>        &lt;div class=3D&quot;space-y-4&quot;&gt;<br>            &lt;!-- =
-Updated to 16oz Half Bottle --&gt;<br>            &lt;button onclick=3D&quo=
-t;drink(16, 100)&quot; class=3D&quot;w-full bg-slate-700 hover:bg-slate-600=
- active:scale-95 transition-all p-4 rounded-2xl flex justify-between items-=
-center group&quot;&gt;<br>                &lt;span class=3D&quot;font-bold =
-tracking-wide&quot;&gt;Small Bottle (16oz)&lt;/span&gt;<br>                =
-&lt;span class=3D&quot;bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-lg te=
-xt-sm font-bold&quot;&gt;+100 XP&lt;/span&gt;<br>            &lt;/button&gt=
-;<br>            <br>            &lt;!-- Updated to 32oz Full Bottle --&gt;=
-<br>            &lt;button onclick=3D&quot;drink(32, 200)&quot; class=3D&qu=
-ot;w-full bg-cyan-600 hover:bg-cyan-500 active:scale-95 transition-all p-4 =
-rounded-2xl flex justify-between items-center shadow-lg shadow-cyan-500/20&=
-quot;&gt;<br>                &lt;span class=3D&quot;font-bold tracking-wide=
-&quot;&gt;Large Bottle (32oz)&lt;/span&gt;<br>                &lt;span clas=
-s=3D&quot;bg-white/20 text-white px-3 py-1 rounded-lg text-sm font-bold&quo=
-t;&gt;+200 XP&lt;/span&gt;<br>            &lt;/button&gt;<br>        &lt;/d=
-iv&gt;<br><br>        &lt;button onclick=3D&quot;resetGame()&quot; class=3D=
-&quot;w-full mt-8 text-slate-500 hover:text-red-400 text-xs font-medium tra=
-nsition-colors&quot;&gt;<br>            Reset Progress<br>        &lt;/butt=
-on&gt;<br>    &lt;/div&gt;<br><br>    &lt;script&gt;<br>        let stats =
-=3D JSON.parse(localStorage.getItem(&#39;hydroQuestStats32&#39;)) || {<br> =
-           oz: 0,<br>            xp: 0,<br>            level: 1<br>        =
-};<br><br>        function updateUI() {<br>            // Leveling up requi=
-res level * 200 XP<br>            const nextLevelXP =3D stats.level * 200;<=
-br>            const progress =3D (stats.xp / nextLevelXP) * 100;<br><br>  =
-          document.getElementById(&#39;level&#39;).innerText =3D stats.leve=
-l;<br>            document.getElementById(&#39;current-xp&#39;).innerText =
-=3D stats.xp;<br>            document.getElementById(&#39;next-level-xp&#39=
-;).innerText =3D nextLevelXP;<br>            document.getElementById(&#39;t=
-otal-oz&#39;).innerText =3D stats.oz;<br>            document.getElementByI=
-d(&#39;total-bottles&#39;).innerText =3D (stats.oz / 32).toFixed(1);<br>   =
-         document.getElementById(&#39;xp-bar&#39;).style.width =3D `${progr=
-ess}%`;<br><br>            localStorage.setItem(&#39;hydroQuestStats32&#39;=
-, JSON.stringify(stats));<br>        }<br><br>        function drink(ozAmou=
-nt, xpAmount) {<br>            stats.oz +=3D ozAmount;<br>            stats=
-.xp +=3D xpAmount;<br><br>            while (stats.xp &gt;=3D stats.level *=
- 200) {<br>                stats.xp -=3D stats.level * 200;<br>            =
-    stats.level++;<br>                triggerLevelEffect();<br>            =
-}<br><br>            updateUI();<br>        }<br><br>        function trigg=
-erLevelEffect() {<br>            const badge =3D document.getElementById(&#=
-39;level-badge&#39;);<br>            badge.classList.add(&#39;bounce&#39;);=
-<br>            setTimeout(() =3D&gt; badge.classList.remove(&#39;bounce&#3=
-9;), 500);<br>        }<br><br>        function resetGame() {<br>          =
-  if(confirm(&quot;Reset all progress?&quot;)) {<br>                stats =
-=3D { oz: 0, xp: 0, level: 1 };<br>                updateUI();<br>         =
-   }<br>        }<br><br>        updateUI();<br>    &lt;/script&gt;<br>&lt;=
-/body&gt;<br>&lt;/html&gt;<br></div>
-
---0000000000001520e3065190d731--
